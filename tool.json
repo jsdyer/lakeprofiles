@@ -1,7 +1,7 @@
 {
   "id": "lakeprofiles",
   "title": "Lake Profiles",
-  "description": "Compare dissolved oxygen and temperature at measured depths on different Halifax lake visits.",
+  "description": "Compare Halifax lake oxygen profiles and explore Ontario and Manitoba fish-stocking histories.",
   "category": "places",
   "tags": [
     "halifax",
@@ -17,7 +17,7 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Halifax LakeWatchers depth measurements and separately dated Ontario and Manitoba fish-stocking histories.",
-    "cadence": "Weekly",
+    "cadence": "Weekly Halifax profiles; fish-stocking histories refreshed manually",
     "probes": [
       {
         "label": "Municipal profiles retrieved",
