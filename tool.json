@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Municipal LakeWatchers measurements cover Halifax-area deep-water stations with repeat sampling visits.",
+    "detail": "Halifax LakeWatchers depth measurements and separately dated Ontario and Manitoba fish-stocking histories.",
     "cadence": "Weekly",
     "probes": [
       {

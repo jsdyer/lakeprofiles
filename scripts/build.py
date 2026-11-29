@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from profiles import publish_profiles
+from stocking_pages import build_stocking
 from html import escape
 import json
 from pathlib import Path
@@ -62,6 +63,8 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         publish_profiles(stage, tool)
+        if tool['id'] == 'lakeprofiles' and tool['source'] == 'https://github.com/jsdyer/lakeprofiles':
+            build_stocking(root, stage)
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
