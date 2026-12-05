@@ -3,7 +3,7 @@
 [Open Lake Profiles](https://coolcode.ca/lakeprofiles/). Compare real depth profiles across Halifax Regional Municipality.
 
 <!-- coolcode:guide -->
-Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. The plot and table include only measured depths.
+Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable.
 The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations.
 <!-- /coolcode:guide -->
 

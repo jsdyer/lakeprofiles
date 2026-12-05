@@ -1,0 +1,8 @@
+body { background:#edf6fa; color:#102d44 }
+body header { background:#062a48; color:white; border-bottom:4px solid #43c7d8 }
+body header a,body header a:visited { color:#fff }
+body main h1 { background:url(lake.svg) left center/3.2rem no-repeat; padding-left:4rem; min-height:3.3rem; display:flex; align-items:center; font:750 clamp(1.7rem,4vw,3rem)/1.09 system-ui,sans-serif; letter-spacing:-.035em }
+body main a { color:#075a80 }
+body main > ul { columns:16rem; column-gap:2rem }
+body main > ul li { break-inside:avoid; margin-bottom:.5rem }
+body main :is(h1,h2,th) { color:#102d44 }

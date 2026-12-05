@@ -24,12 +24,12 @@ def table(caption, headings, rows):
             f'<tbody>{"".join(body)}</tbody></table>')
 
 
-def page(url, title, intro, navigation, body):
+def page(url, title, intro, navigation, body, prefix):
     return f"""<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · CoolCode</title><meta name="description" content="{escape(intro, quote=True)}">
 <link rel="canonical" href="{escape(url, quote=True)}"><link rel="stylesheet" href="/assets/desk.css">
-<link rel="icon" href="/favicon.svg"></head><body><a class="skip" href="#main">Skip to results</a>
+<link rel="icon" href="{prefix}lake.svg"><link rel="stylesheet" href="{prefix}stations.css"></head><body><a class="skip" href="#main">Skip to results</a>
 <header><div class="bar"><a class="brand" href="/">CoolCode.ca</a><nav>{navigation}</nav></div></header>
 <main id="main"><h1>{escape(title)}</h1><p>{escape(intro)}</p>{body}</main></body></html>"""
 
@@ -49,13 +49,13 @@ def publish(stage, tool, folder, directory_title, directory_intro, records):
         target = directory / key
         target.mkdir()  # Collisions must fail the build, never replace a different record.
         url = directory_url + key + "/"
-        (target / "index.html").write_text(page(url, title, intro, nav, body), encoding="utf-8")
+        (target / "index.html").write_text(page(url, title, intro, nav, body, "../../"), encoding="utf-8")
         urls.append(url)
         entries.append("<li>" + link(url, label) + "</li>")
     if not entries:
         raise ValueError(f"No publishable results for {tool['id']}")
     body = '<ul>' + '\n'.join(entries) + '</ul>'
-    (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body), encoding="utf-8")
+    (directory / "index.html").write_text(page(directory_url, directory_title, directory_intro, root_link, body, "../"), encoding="utf-8")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in urls:
         ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = url

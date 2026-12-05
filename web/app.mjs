@@ -61,85 +61,64 @@ function depths() {
   by("depth").dataset.code = station().code;
   render();
 }
-function chart(records, metric, first, second) {
-  const ns = "http://www.w3.org/2000/svg",
-    svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 660 300");
+function chart(records, metric, first) {
+  const box = by("chart"), depth = Number(by("depth").value);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const width = Math.max(250, box.clientWidth || 600), height = 340;
+  const left = 67, right = width - 24, top = 32, bottom = height - 56;
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute(
-    "aria-label",
-    metric.name +
-      " by measured depth. All plotted readings are available in the table.",
-  );
-  function draw(tag, attrs, text) {
+  svg.setAttribute("aria-label", metric.name + " by depth, increasing downwards. Selected depth " +
+    depth + " m. All readings are available in the table.");
+  function draw(tag, attrs, text, parent = svg) {
     const n = document.createElementNS(ns, tag);
     for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
     if (text != null) n.textContent = text;
-    svg.append(n);
+    parent.append(n);
     return n;
   }
-  const points = records.filter((r) => Number.isFinite(r[metric.index]));
+  const points = records.filter(r => Number.isFinite(r[metric.index]));
   if (!points.length) {
-    by("chart").replaceChildren(el("p", "No measured values for these dates."));
+    box.replaceChildren(el("p", "No measured values for these dates."));
     return;
   }
-  const maxDepth = Math.max(1, ...records.map((r) => r[1])),
-    upper = Math.ceil(Math.max(1, ...points.map((r) => r[metric.index]))),
-    lower = Math.floor(Math.min(0, ...points.map((r) => r[metric.index])));
-  const X = (v) => 78 + ((v - lower) / (upper - lower)) * 530,
-    Y = (d) => 40 + (d / maxDepth) * 210;
-  for (let i = 0; i <= 4; i++) {
-    const y = 40 + i * 52.5;
-    draw("line", { x1: 78, x2: 608, y1: y, y2: y, stroke: "#d4e1dd" });
-    draw(
-      "text",
-      { x: 66, y: y + 4, "text-anchor": "end", fill: "#30494f" },
-      format((maxDepth * i) / 4) + " m",
-    );
-    const val = lower + ((upper - lower) * i) / 4;
-    draw(
-      "text",
-      { x: X(val), y: 276, "text-anchor": "middle", fill: "#30494f" },
-      format(val),
-    );
+  const depths = [...by("depth").options].map(o => Number(o.value));
+  const maxDepth = Math.max(1, ...depths);
+  const upper = Math.ceil(Math.max(1, ...points.map(r => r[metric.index])));
+  const lower = Math.floor(Math.min(0, ...points.map(r => r[metric.index])));
+  const X = v => left + (v - lower) / (upper - lower) * (right - left);
+  const Y = d => top + d / maxDepth * (bottom - top);
+  const gradient = draw("linearGradient", {id:"water", x2:0, y2:1}, null, draw("defs", {}));
+  draw("stop", {offset:0, "stop-color":"#125574"}, null, gradient);
+  draw("stop", {offset:1, "stop-color":"#061a36"}, null, gradient);
+  draw("rect", {x:left, y:top, width:right-left, height:bottom-top, fill:"url(#water)"});
+  draw("text", {x:left, y:18}, "Surface");
+  for (let i=0; i<=4; i++) {
+    const d = maxDepth*i/4, y = Y(d), val = lower + (upper-lower)*i/4;
+    draw("line", {x1:left,x2:right,y1:y,y2:y,stroke:i ? "#537589" : "#8ce8ed"});
+    draw("text", {x:left-10,y:y+5,"text-anchor":"end"}, format(d)+" m");
+    draw("text", {x:X(val),y:bottom+24,"text-anchor":"middle"}, format(val));
   }
-  draw("text", { x: 78, y: 21, fill: "#30494f" }, "Surface ↓ depth");
-  draw(
-    "text",
-    { x: 605, y: 295, "text-anchor": "end", fill: "#30494f" },
-    metric.name + " (" + metric.unit + ")",
-  );
-  for (const [day, color, shape] of [
-    [first, "#036a78", "circle"],
-    [second, "#a9502f", "square"],
-  ]) {
-    if (first === second && shape === "square") continue;
-    for (const r of points.filter((r) => r[0] === day)) {
-      const x = X(r[metric.index]),
-        y = Y(r[1]);
-      const n =
-        shape === "circle"
-          ? draw("circle", { cx: x, cy: y, r: 5, fill: color })
-          : draw("rect", {
-              x: x - 3.5,
-              y: y - 3.5,
-              width: 7,
-              height: 7,
-              fill: color,
-            });
-      const tip = document.createElementNS(ns, "title");
-      tip.textContent =
-        day +
-        " · " +
-        r[1] +
-        " m · " +
-        format(r[metric.index]) +
-        " " +
-        metric.unit;
-      n.append(tip);
-    }
+  draw("text", {x:(left+right)/2,y:height-5,"text-anchor":"middle"},metric.name+" ("+metric.unit+")");
+  draw("line", {id:"level",x1:left,x2:right,y1:Y(depth),y2:Y(depth),stroke:"white","stroke-dasharray":"6 4","stroke-width":2});
+  for (const r of points) {
+    const x=X(r[metric.index]), y=Y(r[1]), selected=r[1]===depth;
+    const style={stroke:selected?"white":"#04182d","stroke-width":selected?2:1};
+    const mark = r[0] === first
+      ? draw("circle",{cx:x,cy:y,r:selected?8:6,fill:"#53eeef",...style})
+      : draw("rect",{x:x-4.5,y:y-4.5,width:9,height:9,fill:"#ffc052",...style});
+    mark.dataset.depth = String(r[1]);
+    draw("title",{},r[0]+" · "+r[1]+" m · "+format(r[metric.index])+" "+metric.unit,mark);
   }
-  by("chart").replaceChildren(svg);
+  svg.onclick = event => {
+    const y = new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse()).y;
+    if (y < top-10 || y > bottom+10) return;
+    const closest = depths.reduce((a,b) => Math.abs(Y(a)-y)<=Math.abs(Y(b)-y) ? a : b);
+    by("depth").value = event.target.dataset.depth ?? String(closest);
+    render();
+  };
+  box.replaceChildren(svg);
 }
 function render() {
   const s = station(),
@@ -171,11 +150,21 @@ function render() {
     ],
   ]);
   const rec = s.values.filter((r) => r[0] === first || r[0] === second);
-  by("legend").textContent = first === second ? "Teal circles · " + first :
-    "Teal circles · " + first + "   /   Rust squares · " + second;
-  chart(rec, m, first, second);
+  by("plot-title").textContent = s.name + " · " + depth + " m";
+  const legend = by("legend");
+  legend.replaceChildren(el("span","●  " + first));
+  if (first !== second) legend.append(el("span","■  " + second));
+  const picker = by("depth");
+  by("up").disabled = picker.selectedIndex <= 0;
+  by("down").disabled = picker.selectedIndex >= picker.options.length - 1;
+  chart(rec, m, first);
+  by("sample-id").textContent = "Station " + s.code + " · " + depth + " m";
   by("rows").replaceChildren(
-    ...rec.map((r) => row(r.map((x) => x ?? "Unreported"))),
+    ...rec.map(r => {
+      const tr = row(r.map(x => x ?? "Unreported"));
+      if (r[1] === depth) tr.className = "selected";
+      return tr;
+    }),
   );
   const link = new URL(location.href);
   link.search = new URLSearchParams({
@@ -232,9 +221,22 @@ try {
   by("depth").onchange = render;
   by("earlier").onchange = depths;
   by("later").onchange = depths;
+  for (const [id, step] of [["up",-1],["down",1]]) {
+    by(id).onclick = () => {
+      by("depth").selectedIndex += step;
+      render();
+    };
+  }
   visits();
   initial = null;
   by("work").hidden = false;
+  let width;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === width) return;
+    width = entry.contentRect.width;
+    const a = by("earlier").value, b = by("later").value;
+    chart(station().values.filter(r => r[0] === a || r[0] === b), fields[by("metric").value], a);
+  }).observe(by("chart"));
 } catch {
   by("meta").textContent =
     "The lake snapshot could not load. Open the municipal source below or reload.";

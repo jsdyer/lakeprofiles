@@ -38,6 +38,23 @@ def main():
                 assert "2023-04-18" in page.locator("#stats").inner_text()
                 assert page.locator("#chart circle").count() > 1
                 assert page.locator("#station option").count() > 30
+                assert page.locator("#depth").input_value() == "10"
+                level = page.locator("#level").get_attribute("y1")
+                page.locator("#up").press("Enter")
+                assert float(page.locator("#depth").input_value()) < 10
+                assert float(page.locator("#level").get_attribute("y1")) < float(level)
+                page.locator("#down").click()
+                assert page.locator("#depth").input_value() == "10"
+                page.set_viewport_size({"width": 320, "height": 790})
+                page.wait_for_function("document.querySelector('#chart svg').viewBox.baseVal.width < 320")
+                mark = page.locator("#chart [data-depth]").first
+                depth = mark.get_attribute("data-depth")
+                mark.click(force=True)
+                assert page.locator("#depth").input_value() == depth
+                assert "depth=" + depth in page.locator("#permalink").get_attribute("href")
+                assert page.locator("#rows .selected").count() > 0
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator("#station").select_option("CHO_SD")
                 page.locator("#metric").select_option("temperature")
                 assert "°C" in page.locator("#stats").inner_text()

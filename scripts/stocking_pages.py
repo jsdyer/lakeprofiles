@@ -10,7 +10,7 @@ SOURCE = {'ON': 'https://data.ontario.ca/dataset/fish-stocking', 'MB': 'https://
 
 
 def page(title, url, body, prefix):
-    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Lake Profiles</title><meta name="description" content="{escape(title, quote=True)} using provincial fish-stocking records."><link rel="canonical" href="{url}"><link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="lakeprofiles"><header><a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="{prefix}">Lake Profiles</a></header><main><h1>{escape(title)}</h1>{body}<p>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></main></body></html>'''
+    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Lake Profiles</title><meta name="description" content="{escape(title, quote=True)} using provincial fish-stocking records."><link rel="canonical" href="{url}"><link rel="icon" href="{prefix}lake.svg"><link rel="stylesheet" href="{prefix}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body class="stock" data-tool-id="lakeprofiles"><header><a href="https://coolcode.ca/">CoolCode.ca</a> <a href="{prefix}">Lake Profiles</a></header><main><h1>{escape(title)}</h1>{body}<p>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></main></body></html>'''
 
 
 def build_stocking(root, stage):

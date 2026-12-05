@@ -6,41 +6,54 @@
     <title>Halifax lake oxygen and temperature by depth · CoolCode</title>
     <meta name="description" content="{{DESCRIPTION}}" />
     <link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/" />
+    <link rel="icon" href="./lake.svg" />
+    <meta name="theme-color" content="#062a48" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
   <body>
     <header>
-      <a href="https://coolcode.ca/">CoolCode</a
-      ><a href="./stations/">Browse lake profiles</a> · <a href="./stocking/">Fish stocking records</a>
+      <a href="https://coolcode.ca/">CoolCode.ca</a>
+      <nav><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
     </header>
     <main>
       <div class="intro">
-        <h1>Compare Halifax lake measurements</h1>
-        <p>
-          Choose a lake, two sampling dates and a depth to compare dissolved oxygen or water temperature.
-        </p>
+        <div class="identity">
+          <span>Halifax Regional Municipality</span>
+          <h1>Lake Profiles</h1>
+          <p>Follow oxygen and temperature below the surface. Compare two visits to the same sampling station.</p>
+        </div>
       </div>
       <noscript><p>Open a lake profile for dated measurements, or enable JavaScript to compare visits.</p></noscript>
       <section id="work" hidden>
         <p id="finding" aria-live="polite"></p>
+        <div class="explorer">
         <div class="controls">
+          <h2>Choose two visits</h2>
           <label>Lake or station<select id="station"></select></label
           ><label>Measurement<select id="metric"></select></label
           ><label>First visit<select id="earlier"></select></label
           ><label>Second visit<select id="later"></select></label
           ><label>Compare at depth<select id="depth"></select></label>
+          <div class="steps"><button id="up" type="button">↑ Shallower</button><button id="down" type="button">↓ Deeper</button></div>
         </div>
+        <div class="readout">
         <div id="stats" class="cards"></div>
-        <section class="panel">
-          <h2>Readings by depth</h2>
+        <section class="panel water">
+          <h2 id="plot-title">Readings by depth</h2>
           <p id="legend"></p>
           <div id="chart"></div>
+          <p class="hint">Tap a depth on the chart or use the depth controls. Each mark is a sample. The dashed line shows your selected depth.</p>
         </section>
+        </div>
+        </div>
         <section class="panel">
           <details>
             <summary>Readings and instruments</summary>
+            <p><strong id="sample-id"></strong> · Selected rows are highlighted.
+              <a href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43">Halifax LakeWatchers source records</a>
+            </p>
             <div class="scroll">
               <table>
                 <thead>
