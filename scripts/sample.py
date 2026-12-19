@@ -4,7 +4,7 @@ import math
 import json
 import re
 import time
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 
 HOST = 'api.datastream.org'
 KEY = 'DATASTREAM_API_KEY'
@@ -14,7 +14,7 @@ DOI = '10.25976/85pw-zj92'
 def rows(get, endpoint, fields, where):
     path = '/v1/odata/v4/' + endpoint
     url = 'https://' + HOST + path + '?' + urlencode(
-        {'$filter': "DOI eq '" + DOI + "'" + where, '$select': fields, '$top': 1000})
+        {'$filter': "DOI eq '" + DOI + "'" + where, '$select': fields, '$top': 1000}, quote_via=quote)
     seen = set()
     while url:
         if len(seen) >= 18 or url in seen or urlsplit(url).path != path:
@@ -22,6 +22,7 @@ def rows(get, endpoint, fields, where):
         seen.add(url)
         time.sleep(0.6)
         response = get(url)
+        print(endpoint, 'rows received:', len(response['value']))
         for row in response['value']:
             if row['DOI'] != DOI:
                 raise ValueError
@@ -63,6 +64,7 @@ def collect(get, root):
     locations = list(rows(get, 'Locations', 'DOI,Id,ID,Name', ''))
     print('Locations:', len(locations))
     sites = {r['Id']:r['ID'] for r in locations if r['ID'] in codes}
+    print('Matched sites:', len(sites))
     if len(sites) != len(codes) or set(sites.values()) != set(codes):
         raise ValueError
     if not all(str(i).isdigit() for i in sites):
@@ -73,6 +75,8 @@ def collect(get, root):
         'DOI,Id,LocationId,ActivityStartDate,ActivityDepthHeightMeasure,ActivityDepthHeightUnit,CharacteristicName,ResultUnit,ResultValue,ResultDetectionCondition',
         query))
     print('Observations:', len(readings))
+    print('Rows in metres:', sum(r.get('ActivityDepthHeightUnit') == 'm' for r in readings))
+    print('Readings in mg/L:', sum(r.get('ResultUnit') == 'mg/L' for r in readings))
     records = normalize(readings, sites)
     if {row[0] for row in records} != set(codes):
         raise ValueError

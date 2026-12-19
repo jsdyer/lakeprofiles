@@ -1,5 +1,6 @@
 """One server-side API check. Never serialize credentials, bodies, exception text or headers."""
 from datetime import datetime, timezone
+import gzip
 import http.client
 import json
 import os
@@ -23,12 +24,16 @@ def read(url, token):
     host = urlsplit(url)
     if host.scheme != 'https' or host.netloc != HOST or host.fragment:
         raise ValueError
-    request = Request(url, headers={'Accept': 'application/json', 'x-api-key': token,
+    request = Request(url, headers={'Accept': 'application/vnd.api+json',
+                                    'Accept-Encoding': 'gzip', 'x-api-key': token,
                                     'User-Agent': 'CoolCode.ca research collector/1.0'})
     with build_opener(NoRedirect()).open(request, timeout=35) as response:
         if response.status != 200:
             raise ValueError
-        body = response.read(LIMIT + 1)
+        if response.headers.get('Content-Encoding') == 'gzip':
+            body = gzip.GzipFile(fileobj=response).read(LIMIT + 1)
+        else:
+            body = response.read(LIMIT + 1)
         if len(body) > LIMIT or token.encode() in body:
             raise ValueError
         return json.loads(body)
