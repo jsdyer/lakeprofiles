@@ -30,3 +30,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Daily API checks
+
+Add the server-side `DATASTREAM_API_KEY` repository secret in Settings → Secrets and variables → Actions. Run **Refresh API sample** on main. The same collector runs daily. Only the collection step receives this key. Run `python3 scripts/api.py` in a private environment to reproduce a check. The offline site build requires no credentials.
+
+An unsuccessful check preserves the last successful sample. The workflow records a public status in `api-health.json`, requests a Pages rebuild and fails its final step. Review the last successful check independently of the latest attempt. After correcting access, rerun the workflow. Secret values and upstream error bodies stay out of the status and samples.
