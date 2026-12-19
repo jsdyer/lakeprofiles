@@ -4,10 +4,16 @@ import { fields } from './model.mjs';
 
 function renderTable(target, rows) {
   const reading = values => values.length ? values.join(' / ') : 'Unavailable';
-  by(target).replaceChildren(...rows.map(item => row([
-    item.day, item.depth + ' m', fields[item.metric].name + ' (' + fields[item.metric].unit + ')',
-    reading(item.municipal), reading(item.archived), item.label
-  ])));
+  const body = by(target);
+  const labels = Array.from(body.closest('table').querySelectorAll('th'), th => th.textContent);
+  body.replaceChildren(...rows.map(item => {
+    const cells = row([
+      item.day, item.depth + ' m', fields[item.metric].name + ' (' + fields[item.metric].unit + ')',
+      reading(item.municipal), reading(item.archived), item.label
+    ]);
+    Array.from(cells.children).forEach((td, index) => td.dataset.label = labels[index]);
+    return cells;
+  }));
 }
 
 export async function loadComparison(stations) {

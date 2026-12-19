@@ -54,6 +54,7 @@ def main():
                 assert page.locator("#depth").input_value() == "10"
                 page.set_viewport_size({"width": 320, "height": 790})
                 page.wait_for_function("document.querySelector('#chart svg').viewBox.baseVal.width < 320")
+                assert page.locator("#ds-table").evaluate("el => el.scrollWidth <= el.clientWidth")
                 mark = page.locator("#chart [data-depth]").first
                 depth = mark.get_attribute("data-depth")
                 mark.click(force=True)

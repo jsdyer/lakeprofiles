@@ -97,3 +97,12 @@ tr.selected { background:#ffedb4; font-weight:700 }
 #ds-differences { margin:1rem 0 }
 #ds-differences .scroll { max-height:24rem }
 #ds-status,#ds-status+p { font-size:.91rem; color:#405b6d }
+@media(max-width:760px) {
+  #datastream table { display:block; min-width:0; overflow-wrap:anywhere }
+  #datastream caption,#datastream tbody { display:block }
+  #datastream thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #datastream tr { display:block; margin-top:.8rem; border-block-start:2px solid var(--line) }
+  #datastream td { display:grid; grid-template-columns:45% 1fr; column-gap:.45rem; padding:.34rem .1rem }
+  #datastream td::before { content:attr(data-label); font-size:.88rem; font-weight:650 }
+  #datastream td:nth-child(4),#datastream td:nth-child(5) { background:#edf6fa; font-weight:700 }
+}
