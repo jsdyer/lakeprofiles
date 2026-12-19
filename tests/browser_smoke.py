@@ -39,6 +39,13 @@ def main():
                 assert page.locator("#chart circle").count() > 1
                 assert page.locator("#station option").count() > 30
                 assert page.locator("#depth").input_value() == "10"
+                page.wait_for_selector("#ds-selected tr")
+                assert "exact matches" in page.locator("#ds-summary").inner_text()
+                assert "Lake Banook" in page.locator("#ds-summary").inner_text()
+                assert page.locator("#ds-selected tr").count() == 2
+                assert page.locator("#ds-selected tr").first.locator("td").nth(4).inner_text() == "12.37"
+                assert page.locator("#ds-selected tr").last.locator("td").nth(4).inner_text() == "0.08"
+                assert "Halifax Regional Municipality" in page.locator("#ds-citation").inner_text()
                 level = page.locator("#level").get_attribute("y1")
                 page.locator("#up").press("Enter")
                 assert float(page.locator("#depth").input_value()) < 10
@@ -58,6 +65,8 @@ def main():
                 page.locator("#station").select_option("CHO_SD")
                 page.locator("#metric").select_option("temperature")
                 assert "°C" in page.locator("#stats").inner_text()
+                assert "Chocolate Lake" in page.locator("#ds-summary").inner_text()
+                assert "°C" in page.locator("#ds-selected").inner_text()
                 page.goto(page.locator("#permalink").get_attribute("href"))
                 page.locator("#work").wait_for()
                 assert page.locator("#station").input_value() == "CHO_SD"
@@ -71,6 +80,11 @@ def main():
                     "document.documentElement.scrollWidth <= window.innerWidth"
                 )
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.route("**/api-sample.json", lambda route: route.fulfill(status=503))
+                page.reload()
+                page.wait_for_function("document.querySelector('#ds-summary').textContent.includes('could not load')")
+                assert "Chocolate Lake" in page.locator("#finding").inner_text()
+                page.unroute("**/api-sample.json")
                 root = f"http://127.0.0.1:{server.server_port}/example-tool/"
                 page.goto(root + "stations/cho-sd/")
                 href = page.locator('a[href*="?station="]').get_attribute("href")

@@ -2,7 +2,6 @@
 from datetime import date
 import math
 import json
-import re
 import time
 from urllib.parse import quote, urlencode, urlsplit
 
@@ -42,14 +41,19 @@ def normalize(data, sites):
         if value is None or depth is None or r.get('ResultDetectionCondition'):
             continue
         unit = r['ResultUnit']
-        if r['ActivityDepthHeightUnit'] != 'm' or unit not in ('deg C','°C','degC','mg/L'):
+        if r['ActivityDepthHeightUnit'] != 'm':
             continue
+        if r['CharacteristicName'] == 'Dissolved oxygen (DO)' and unit == 'mg/L':
+            metric = 'oxygen'
+        elif r['CharacteristicName'] == 'Temperature, water' and unit in ('deg C','°C','degC'):
+            metric = 'temperature'
+        else:
+            raise ValueError
         depth = abs(float(depth))
         value = float(value)
         if not math.isfinite(depth) or not math.isfinite(value) or depth > 200 or not -10 < value < 60:
             raise ValueError
-        values.append([sites[r['LocationId']], day, depth,
-                       'oxygen' if unit == 'mg/L' else 'temperature', value])
+        values.append([sites[r['LocationId']], day, depth, metric, value])
     if not values:
         raise ValueError
     return sorted(values)
@@ -58,8 +62,11 @@ def normalize(data, sites):
 def collect(get, root):
     metadata, = rows(get, 'Metadata', 'DOI,DatasetName,Citation,Licence,Version', '')
     print('Retrieved HRM metadata')
-    if metadata['DatasetName'] != 'HRM LakeWatchers' or not metadata['Citation'] or not metadata['Licence']:
+    if (metadata['DatasetName'] != 'HRM LakeWatchers' or
+            'https://doi.org/' + DOI not in metadata['Citation'] or
+            metadata['Licence'] != 'https://data-hrm.hub.arcgis.com/pages/open-data-licence'):
         raise ValueError
+    metadata = {field: metadata[field] for field in ('DOI', 'DatasetName', 'Citation', 'Licence', 'Version', 'Id')}
     codes = json.loads((root/'lake-sample.json').read_text())['stations']
     locations = list(rows(get, 'Locations', 'DOI,Id,ID,Name', ''))
     print('Locations:', len(locations))
@@ -78,6 +85,9 @@ def collect(get, root):
     print('Rows in metres:', sum(r.get('ActivityDepthHeightUnit') == 'm' for r in readings))
     print('Readings in mg/L:', sum(r.get('ResultUnit') == 'mg/L' for r in readings))
     records = normalize(readings, sites)
-    if {row[0] for row in records} != set(codes):
-        raise ValueError
+    # A short page or empty metric must never replace an established sample.
+    for site in codes:
+        for metric in ('oxygen', 'temperature'):
+            if sum(r[0] == site and r[3] == metric for r in records) < 100:
+                raise ValueError
     return dict(metadata=metadata, count=len(records), records=records)

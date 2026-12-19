@@ -3,7 +3,7 @@
 [Open Lake Profiles](https://coolcode.ca/lakeprofiles/). Compare real depth profiles across Halifax Regional Municipality.
 
 <!-- coolcode:guide -->
-Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable.
+Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition.
 The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations.
 <!-- /coolcode:guide -->
 
@@ -30,6 +30,14 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Comparing two LakeWatchers publications
+
+[Compare measurements](https://coolcode.ca/lakeprofiles/#datastream) for Lake Banook (BAN_SD) and Chocolate Lake (CHO_SD). Halifax Regional Municipality. 2026. “HRM LakeWatchers” (dataset). 3.0.0. DataStream. [DOI 10.25976/85pw-zj92](https://doi.org/10.25976/85pw-zj92). [HRM Open Data Licence](https://data-hrm.hub.arcgis.com/pages/open-data-licence). The card shows the verified edition’s citation and retrieval date.
+
+The collector queries [DataStream](https://github.com/datastreamapp/api-docs) for the dataset metadata, station identifiers and only those two stations’ dissolved oxygen and water temperature measurements. It uses their metric units, the absolute depth in metres below the surface and the reported sampling day. It excludes missing values, detection flags and unreported depths. Each measurement has one counterpart at most, even when readings repeat. The display identifies unmatched groups, including dates present in only one release. Both sources cover the same municipal program. The municipal profiles alone supply chart data, downloads and lake totals.
+
+The two sites each had over 100 values per metric in the reviewed edition. The collector rejects counts below that floor, unknown units, licence changes and missing stations. Confirm any source revisions before changing those checks.
 
 ## Daily API checks
 

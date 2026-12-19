@@ -1,6 +1,6 @@
 import { by, el, choices, cards, row, csv } from "./common.mjs";
 import { visitDates, fields, atDepth, format } from "./model.mjs";
-let data;
+let data, compare;
 let initial = new URLSearchParams(location.search);
 function requested(key, options, fallback) {
   const value = initial?.get(key);
@@ -126,6 +126,7 @@ function render() {
     second = by("later").value,
     m = fields[by("metric").value],
     depth = Number(by("depth").value);
+  compare?.(s, first, second, depth, by("metric").value);
   const a = atDepth(s.values, first, depth, m.index),
     b = atDepth(s.values, second, depth, m.index);
   const label = (v) =>
@@ -230,6 +231,16 @@ try {
   visits();
   initial = null;
   by("work").hidden = false;
+  import("./datastream.mjs")
+    .then(module => module.loadComparison(data.stations))
+    .then(fn => {
+      compare = fn;
+      render();
+      if (location.hash === "#datastream") by("datastream").scrollIntoView();
+    }).catch(() => {
+      compare = null;
+      by("ds-summary").textContent = "The DataStream sample could not load. The municipal profiles remain available.";
+    });
   let width;
   new ResizeObserver(([entry]) => {
     if (entry.contentRect.width === width) return;

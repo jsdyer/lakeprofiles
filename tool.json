@@ -17,7 +17,7 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Halifax LakeWatchers depth measurements and separately dated Ontario and Manitoba fish-stocking histories.",
-    "cadence": "Weekly Halifax profiles; fish-stocking histories refreshed manually",
+    "cadence": "Weekly Halifax profiles, daily DataStream check, manual stocking updates",
     "probes": [
       {
         "label": "Municipal profiles retrieved",
@@ -41,6 +41,19 @@
         "end_path": [
           "end"
         ]
+      },
+      {
+        "label": "DataStream cross-check",
+        "url": "https://coolcode.ca/lakeprofiles/api-sample.json",
+        "path": [
+          "checkedAt"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "measurements"
+        }
       }
     ]
   }

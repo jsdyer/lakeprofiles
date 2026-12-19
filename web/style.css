@@ -89,3 +89,11 @@ footer { padding:1rem 0 2rem; font-size:.92rem }
   .water { print-color-adjust:exact; break-inside:avoid }
 }
 tr.selected { background:#ffedb4; font-weight:700 }
+#datastream { border-top:5px solid #008399; overflow-wrap:anywhere; scroll-margin-top:1rem }
+#datastream caption { text-align:left; font-weight:650; color:var(--link) }
+#datastream table { min-width:39rem; overflow-wrap:normal }
+#ds-summary { font-size:1.07rem; font-weight:650; max-width:none }
+#ds-sites { display:flex; gap:1.5rem; flex-wrap:wrap; padding-top:1rem; font-weight:650 }
+#ds-differences { margin:1rem 0 }
+#ds-differences .scroll { max-height:24rem }
+#ds-status,#ds-status+p { font-size:.91rem; color:#405b6d }

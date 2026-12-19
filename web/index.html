@@ -15,7 +15,7 @@
   <body>
     <header>
       <a href="https://coolcode.ca/">CoolCode.ca</a>
-      <nav><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
+      <nav><a href="#datastream">Compare sources</a><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
     </header>
     <main>
       <div class="intro">
@@ -72,6 +72,37 @@
           <p>
             <button id="csv">Download both profiles</button> ·
             <a id="permalink">Link to this comparison</a>
+          </p>
+        </section>
+        <section id="datastream" class="panel" aria-labelledby="ds-heading">
+          <h2 id="ds-heading">Do both editions agree?</h2>
+          <p>Halifax publishes LakeWatchers measurements in its municipal directory and on DataStream. Each oxygen or temperature value counts once per source. The chart and download use only the municipal edition.</p>
+          <p id="ds-summary" role="status">Loading the DataStream sample…</p>
+          <div id="ds-result" hidden>
+            <div class="scroll" id="ds-table">
+              <table>
+                <caption>Selected visits and depth</caption>
+                <thead><tr><th>Visit</th><th>Depth</th><th>Measurement</th><th>Municipal</th><th>DataStream</th><th>Comparison</th></tr></thead>
+                <tbody id="ds-selected"></tbody>
+              </table>
+            </div>
+            <details id="ds-differences" hidden>
+              <summary id="ds-change-count"></summary>
+              <p>Editions can cover different dates. A difference alone cannot tell you which value to use.</p>
+              <div class="scroll">
+                <table>
+                  <thead><tr><th>Visit</th><th>Depth</th><th>Measurement</th><th>Municipal</th><th>DataStream</th><th>Comparison</th></tr></thead>
+                  <tbody id="ds-changes"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+          <div id="ds-sites"></div>
+          <p>We compare exact values by station, visit date, depth in metres and measurement type. Repeated values match one at a time. A match shows agreement between two editions of the same survey.</p>
+          <p id="ds-status"></p>
+          <p><span id="ds-citation"></span>
+            <a href="https://doi.org/10.25976/85pw-zj92">Open HRM LakeWatchers</a> ·
+            <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a>
           </p>
         </section>
       </section>

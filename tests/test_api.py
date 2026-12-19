@@ -41,9 +41,9 @@ class ErrorHandling(unittest.TestCase):
 
     def test_keep_repeated_measurements_and_reject_missing_units(self):
         r = dict(Id='A',LocationId=1,ActivityStartDate='2024-06-02',ActivityDepthHeightMeasure=-1,
-                 ActivityDepthHeightUnit='m',ResultUnit='mg/L',ResultValue=9)
+                 ActivityDepthHeightUnit='m',CharacteristicName='Dissolved oxygen (DO)',ResultUnit='mg/L',ResultValue=9)
         self.assertEqual(sample.normalize([r,dict(r,Id='B')],{1:'BAN_SD'}),
                          [['BAN_SD','2024-06-02',1,'oxygen',9]]*2)
-        for records in [[],[r,r],[dict(r,ResultUnit='%')],[dict(r,ResultValue=float('nan'))]]:
+        for records in [[],[r,r],[dict(r,ResultUnit='%')],[dict(r,ResultUnit='°C')],[dict(r,ResultValue=float('nan'))]]:
             with self.assertRaises(ValueError):
                 sample.normalize(records,{1:'BAN_SD'})
