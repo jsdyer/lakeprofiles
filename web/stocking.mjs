@@ -3,11 +3,11 @@ const query = document.getElementById('lake-query');
 const province = document.getElementById('lake-province');
 const status = document.getElementById('lake-status');
 const results = document.getElementById('lake-results');
-const normalize = value => value.toLocaleLowerCase('en-CA').trim();
+const normalize = value => value.toLocaleLowerCase('en-CA').replace(/\s+/gu, '');
 const records = [...document.querySelectorAll('#directory a[data-id]')].map(link => ({
   link,
   province: link.closest('[data-province]').dataset.province,
-  text: normalize(link.textContent + ' ' + link.dataset.id),
+  text: normalize(link.textContent + ' · ' + link.dataset.id),
 }));
 
 function render() {

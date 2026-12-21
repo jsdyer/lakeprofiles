@@ -9,7 +9,7 @@ The separate stocking directory searches Ontario and Manitoba waterbodies by nam
 
 ## Finding a stocking record
 
-The [stocking directory](https://coolcode.ca/lakeprofiles/stocking/) groups waterbodies by province and initial. Search by name, region or provincial identifier. For example, choose Ontario and search for Head Lake, then switch between Thunder Bay District and Brigstocke. If a name occurs twice in the same area, check the identifier in the link. The static directory works without JavaScript.
+The [stocking directory](https://coolcode.ca/lakeprofiles/stocking/) groups waterbodies by province and initial. Search by name, region or provincial identifier. Either “Red Bark Lake” or “Redbark Lake” finds both Ontario records, with the original spelling and location for each. For example, choose Ontario and search for Head Lake, then switch between Thunder Bay District and Brigstocke. If a name occurs twice in the same area, check the identifier in the link. The static directory works without JavaScript.
 
 The record pages link to other histories in the same reported area or with a species in common. The links use alphabetical neighbours within each group. They do not establish proximity, fish abundance or present conditions.
 

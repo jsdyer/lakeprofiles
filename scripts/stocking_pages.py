@@ -27,6 +27,11 @@ def group_key(lake):
     return lake['province'] + '-' + (first if re.fullmatch('[A-Z]', first) else 'other')
 
 
+def name_key(name):
+    # Group forms such as Red Bark and Redbark, keeping the source spelling on display.
+    return ''.join(name.casefold().split())
+
+
 def browse_index(lakes):
     """Qualify same-name waterbodies and select neighbours from real stocking records."""
     names = defaultdict(list)
@@ -37,7 +42,7 @@ def browse_index(lakes):
         slug, province = lake['slug'], lake['province']
         if not re.fullmatch(r'[a-f0-9]{16}', slug):
             raise ValueError('Invalid waterbody route')
-        names[province, lake['name'].casefold()].append(slug)
+        names[province, name_key(lake['name'])].append(slug)
         if region(lake):
             areas[province, region(lake).casefold()].append(slug)
         for fish in sorted({e['species'].strip().casefold() for e in lake['events'] if e['species']}):
@@ -55,13 +60,13 @@ def browse_index(lakes):
                     if other != slug:
                         related[slug].setdefault(other, (category, value))
 
-    same_place = Counter((l["province"], l["name"].casefold(), region(l).casefold()) for l in lakes)
+    same_place = Counter((l["province"], name_key(l["name"]), region(l).casefold()) for l in lakes)
     labels, titles, links = {}, {}, {}
     for lake in lakes:
         slug, name, province = lake['slug'], lake['name'], lake['province']
-        peers = names[province, name.casefold()]
+        peers = names[province, name_key(name)]
         place = ', '.join(filter(None, (region(lake), province)))
-        if len(peers) > 1 and (not region(lake) or same_place[province, name.casefold(), region(lake).casefold()] > 1):
+        if len(peers) > 1 and (not region(lake) or same_place[province, name_key(name), region(lake).casefold()] > 1):
             place += ' · ' + lake['id']
         labels[slug] = f'{name} — {place}'
         titles[slug] = (f'{name} fish stocking — {place}' if len(peers) > 1
@@ -80,7 +85,7 @@ def related_html(lake, labels, namesakes, related):
     chunks = []
     if namesakes[slug]:
         alternatives = ''.join(f'<li>{link(other)}</li>' for other in namesakes[slug])
-        chunks.append(f'<details class="namesakes"><summary>Other records named {escape(lake["name"])} in {PROVINCES[lake["province"]]}</summary><ul>{alternatives}</ul></details>')
+        chunks.append(f'<details class="namesakes"><summary>Same or similar names in {PROVINCES[lake["province"]]}</summary><ul>{alternatives}</ul></details>')
     items = []
     for other, (kind, value) in related[slug].items():
         if other in namesakes[slug]:

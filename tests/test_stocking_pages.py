@@ -28,13 +28,23 @@ class StockingNavigation(unittest.TestCase):
                 target = by_id[dest]
                 self.assertEqual(lake['province'], target['province'])
                 if dest in namesakes[slug]:
-                    self.assertEqual(lake['name'].casefold(), target['name'].casefold())
+                    self.assertEqual(''.join(lake['name'].casefold().split()),
+                                     ''.join(target['name'].casefold().split()))
                 elif related[slug][dest][0] == 'region':
                     self.assertEqual(lake['region'].casefold(), target['region'].casefold())
                 else:
                     for item in (lake, target):
                         self.assertIn(related[slug][dest][1],
                                       {e['species'].strip().casefold() for e in item['events'] if e['species']})
+
+    def test_spaced_and_unspaced_names_remain_separate_records(self):
+        pair = [dict(slug=f'{n:016x}', name=name, region=area, province='ON', id=str(n), events=[])
+                for n, (name, area) in enumerate([('Red Bark Lake', 'REANEY'), ('Redbark Lake', 'JOAN')])]
+        labels, titles, names, _, _ = browse_index(pair)
+        a, b = [lake['slug'] for lake in pair]
+        self.assertEqual('Red Bark Lake fish stocking — Reaney, ON', titles[a])
+        self.assertEqual('Redbark Lake — Joan, ON', labels[b])
+        self.assertEqual({a: [b], b: [a]}, names)
 
     def test_names_reused_in_province_and_region(self):
         records = [dict(slug=f'{n:016x}', name='A & B', region=area, province='ON',

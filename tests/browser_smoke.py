@@ -102,6 +102,11 @@ def main():
                 assert len(birch) >= 2 and len(set(birch)) == len(birch)
                 assert any("38870" in label for label in birch)
                 page.locator("#lake-province").select_option("ON")
+                for spelling in ("Red Bark Lake", "Redbark Lake"):
+                    page.locator("#lake-query").fill(spelling)
+                    matches = page.locator("#lake-results a").all_text_contents()
+                    assert "Red Bark Lake — Reaney, ON" in matches
+                    assert "Redbark Lake — Joan, ON" in matches
                 page.locator("#lake-query").fill("Head Lake")
                 page.get_by_role("link", name="Head Lake — Thunder Bay District, ON", exact=True).first.click()
                 assert "Thunder Bay District" in page.title()
