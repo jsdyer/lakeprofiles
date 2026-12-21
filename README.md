@@ -7,6 +7,12 @@ Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switc
 The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations.
 <!-- /coolcode:guide -->
 
+## Finding a stocking record
+
+The [stocking directory](https://coolcode.ca/lakeprofiles/stocking/) groups waterbodies by province and initial. Search by name, region or provincial identifier. For example, choose Ontario and search for Head Lake, then switch between Thunder Bay District and Brigstocke. If a name occurs twice in the same area, check the identifier in the link. The static directory works without JavaScript.
+
+The record pages link to other histories in the same reported area or with a species in common. The links use alphabetical neighbours within each group. They do not establish proximity, fish abundance or present conditions.
+
 ## Refresh stocking histories
 
 Run `python3 scripts/refresh_stocking.py` to collect and validate the Ontario and Manitoba public services. Review `web/data/stocking.json`, run the normal checks and publish. Each waterbody uses the province's identifier to distinguish lakes with the same name. This manual snapshot is separate from the weekly Halifax profile refresh.

@@ -95,6 +95,23 @@ def main():
                 assert "Chocolate Lake" in page.locator("#finding").inner_text()
                 assert page.locator("#later").input_value() in page.locator("#finding").inner_text()
                 assert page.locator("#finding").bounding_box()["y"] < 844
+                page.set_viewport_size({"width": 320, "height": 780})
+                page.goto(root + "stocking/")
+                page.locator("#lake-query").fill("BIRCH RIVER")
+                birch = page.locator("#lake-results a").all_text_contents()
+                assert len(birch) >= 2 and len(set(birch)) == len(birch)
+                assert any("38870" in label for label in birch)
+                page.locator("#lake-province").select_option("ON")
+                page.locator("#lake-query").fill("Head Lake")
+                page.get_by_role("link", name="Head Lake — Thunder Bay District, ON", exact=True).first.click()
+                assert "Thunder Bay District" in page.title()
+                assert page.locator("#history tbody tr").count() > 0
+                page.locator(".namesakes summary").click()
+                page.get_by_role("link", name="Head Lake — Brigstocke, ON", exact=True).click()
+                assert "Brigstocke" in page.locator("h1").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.locator('a[href="../#ON-H"]').click()
+                assert page.locator("#ON-H a[data-id]").count() > 0
                 assert not errors, errors
                 browser.close()
             print(
