@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 90" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ceeaf0"/><stop offset=".95" stop-color="#ffdfae"/>
+    </linearGradient>
+    <g id="tree"><path d="M0 0l-5 13h2l-5 10h3l-6 10h9v5h4v-5h9L5 23h3L3 13h2Z"/></g>
+    <path id="pines" d="M0 24L8 3l7 20 4-13 6 9L31 1l7 19 7-14 5 15 7-21 8 27Z"/>
+  </defs>
+  <path d="M0 0h600v90H0z" fill="url(#sky)"/>
+  <circle cx="388" cy="42" r="24" fill="#fff9d2"/>
+  <path fill="#9dbfc2" d="M0 42Q78 5 165 32T317 46Q362 37 439 48T600 6V72H0Z"/>
+  <g fill="#56929b"><path d="M0 24q83 34 174 24t128 12q135 0 192-19t106-12v45H0Z"/>
+    <use href="#pines" transform="translate(114 40) scale(.55)"/><use href="#pines" transform="translate(140 34) scale(.69)"/>
+    <use href="#pines" transform="translate(170 39) scale(.55)"/><use href="#pines" transform="translate(203 42) scale(.43)"/>
+    <use href="#pines" transform="translate(412 45) scale(.48)"/><use href="#pines" transform="translate(440 39) scale(.65)"/>
+  </g>
+  <path fill="#188494" d="M0 61h600v29H0z"/>
+  <g fill="#144657">
+    <path d="M0 40q52 6 108 18l96 8H0zm600-16L471 58l-43 7h172z"/>
+    <use href="#tree" transform="translate(8 -7) scale(2)"/><use href="#tree" transform="translate(33 2) scale(1.6)"/>
+    <use href="#tree" transform="translate(56 21)"/><use href="#tree" transform="translate(75 12) scale(1.3)"/>
+    <use href="#pines" transform="translate(81 34) scale(1.15)"/><use href="#tree" transform="translate(140 41) scale(.6)"/>
+    <use href="#pines" transform="translate(461 39) scale(.86)"/><use href="#pines" transform="translate(485 25) scale(1.25)"/>
+    <use href="#tree" transform="translate(542 6) scale(1.55)"/><use href="#tree" transform="translate(561 16) scale(1.3)"/>
+    <use href="#tree" transform="translate(583 -8) scale(2.1)"/><use href="#tree" transform="translate(599 4) scale(1.4)"/>
+  </g>
+  <path stroke="#88dadc" stroke-width="2" d="M15 76h106m15-6h40m-80 13h150m88-16h55m-42 7h68m-28 5h14m60 2h52m-24-9h90m-404 3h49"/>
+  <path stroke="#113c4c" stroke-width="2.5" d="M247 20q7-2 11 4 4-5 10-4m9 13q5-1 8 3 3-4 8-3"/>
+  <path fill="#ffba4b" stroke="#143648" stroke-width="1.6" d="M268 64q33 10 65 0-5 10-11 11h-42q-8-2-12-11Z"/>
+  <path stroke="#143648" stroke-width="3.4" d="M300 58l6 11m-6-10 10 5 6-4m3-4-11 22"/>
+  <circle cx="300" cy="54" r="4" fill="#143648"/>
+</svg>

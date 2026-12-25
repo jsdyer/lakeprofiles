@@ -1,0 +1,69 @@
+#dive {
+  --sun:#ffca65;
+  --ice:#78efef;
+  margin:1.2rem 0 0;
+  color:white;
+  border-radius:1rem;
+  background:#062a48;
+  overflow:hidden;
+  font-variant-numeric:tabular-nums;
+  scroll-margin-top:.8rem;
+}
+#dive:not([hidden]) { display:grid; grid-template-columns:41% 59% }
+.dive-controls { display:flex; flex-direction:column; justify-content:center; padding:clamp(1.15rem,2.35vw,2rem); min-width:0 }
+.dive-kicker { font-weight:750; font-size:.75rem; color:var(--ice); text-transform:uppercase; letter-spacing:.1em }
+#dive-title { font-size:clamp(1.8rem,3.3vw,2.8rem); line-height:1.06; margin:.55rem 0 1.1rem; text-wrap:balance }
+#dive-site { padding-inline:.35rem; color:#072b42; font-size:1rem; font-weight:650 }
+#dive-surface { margin:.85rem 0 1.1rem; line-height:1.4 }
+.dive-slider { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:0 .55rem }
+.dive-slider label { grid-column:1/-1; grid-row:1; margin-right:5.4rem }
+#dive-value { grid-column:2; grid-row:1; text-align:right; font-size:1.25rem; font-weight:bold; color:var(--sun) }
+#dive-depth { grid-column:1/-1; margin:0; width:100%; padding:0; border:none; cursor:pointer; accent-color:var(--sun); background:none }
+.dive-slider button { border-color:#84bacd; font-size:.94rem; padding:.3rem }
+#dive-result { margin:1.15rem 0; color:var(--sun); font-size:clamp(1.08rem,1.65vw,1.36rem); line-height:1.32; letter-spacing:-.01em; font-weight:700 }
+.dive-links { display:flex; flex-wrap:wrap; gap:.55rem 1.1rem; font-size:.92rem; font-weight:650 }
+#dive a { color:white }
+#dive :focus-visible { outline-color:#ffcd56 }
+.dive-visual {
+  min-width:0; background:linear-gradient(#188494,#0d637e 41%,#092840);
+  display:flex; flex-direction:column;
+}
+.dive-dates,.dive-numbers,.dive-relative { display:grid; grid-template-columns:1fr 1fr; text-align:center; background:#ceeaf0; color:#062a48 }
+.dive-dates { padding-top:1.05rem; font-size:clamp(.82rem,1.42vw,1rem); font-weight:600 }
+.dive-numbers { font-size:clamp(1.41rem,3vw,2.35rem); line-height:1.2; letter-spacing:-.025em }
+.dive-relative { font-size:.84rem; font-weight:600; line-height:1.3; padding:0 .3rem .3rem }
+.dive-relative span { padding:0 .2rem; text-wrap:balance }
+.dive-spoken { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.dive-shore { aspect-ratio:600/90; background:url(./shore.svg) center/cover no-repeat; width:100%; margin-top:-1px }
+#dive-plot { margin:.2rem 0; display:grid; grid-auto-rows:minmax(1.65rem,1fr); flex:1; padding:0 .8rem }
+#dive-plot.many { grid-auto-rows:minmax(1.2rem,1fr); font-size:.8rem }
+.dive-row { display:grid; grid-template-columns:3.1em 1fr 4.1em 1fr 3.1em; cursor:pointer; align-items:center; border-radius:.35rem; color:#fff; text-align:center }
+.dive-row:hover { background:#042740b8 }
+.dive-row.chosen { background:white; color:var(--sea); font-weight:bold }
+.dive-track { display:flex; background:#00233d80; border-radius:.1rem; height:.65em }
+.dive-track:nth-child(2) { justify-content:flex-end }
+.dive-track span { background:var(--ice); border-radius:.1rem }
+.dive-track:nth-child(4) span { background:var(--sun) }
+.chosen .dive-track { background:#d5ebf0 }
+.chosen .dive-track span { background:#007987 }
+.chosen .dive-track:nth-child(4) span { background:#b65a00 }
+#dive-legend { font-size:.83rem; line-height:1.35; padding:.65rem 1rem .95rem; color:#deeff6; margin:0 }
+#dive-notes { padding:.9rem 1rem; margin:0 0 1.6rem; border-bottom:1px solid var(--line) }
+#dive-notes p:last-child:has(a[hidden]) { display:none }
+#work { scroll-margin-top:.8rem }
+@media (max-width:850px) {
+  #dive:not([hidden]) { grid-template-columns:minmax(0,1fr) }
+  .dive-controls { padding:1rem }
+  #dive-title { margin-bottom:.7rem }
+  #dive-surface,#dive-result { margin:.7rem 0 }
+  #dive-plot { padding:0 .4rem; font-size:.92rem; grid-auto-rows:minmax(1.58rem,1fr) }
+  .dive-links { gap:.6rem 1rem }
+}
+@media (max-width:390px) {
+  #dive-site { font-size:.89rem }
+  .dive-links { font-size:.87rem }
+  .dive-numbers { font-size:1.18rem }
+  #dive-plot { font-size:.84rem }
+  .dive-slider button { font-size:.87rem }
+}
+@media print { #dive { print-color-adjust:exact } .dive-slider input,.dive-links { display:none } }

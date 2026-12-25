@@ -87,6 +87,55 @@ def main():
                 assert "Chocolate Lake" in page.locator("#finding").inner_text()
                 page.unroute("**/api-sample.json")
                 root = f"http://127.0.0.1:{server.server_port}/example-tool/"
+                for width in (320, 1024):
+                    page.set_viewport_size({"width":width,"height":880})
+                    page.goto(root + "?dive=chocolate&metres=11#dive")
+                    page.wait_for_selector("#dive-result:not(:empty)")
+                    assert "12.2°C colder" in page.locator("#dive-result").inner_text()
+                    assert "0.4°C below" in page.inner_text("#dive-a-change")
+                    assert "12.4°C below" in page.inner_text("#dive-b-change")
+                    assert page.locator("#dive-plot .chosen").inner_text().split() == ["23.5","11","m","11.3"]
+                    page.screenshot(path=str(screenshots / f"guided-{width}.png"))
+                    page.locator("#dive-depth").press("Home")
+                    assert page.inner_text("#dive-value") == "0 m"
+                    assert page.inner_text("#dive-b-change") == "Same as surface"
+                    page.locator("#dive-depth").press("ArrowRight")
+                    assert page.inner_text("#dive-value") == "1 m"
+                    page.locator("#dive-plot b").filter(has_text="11.5 m").click()
+                    assert "metres=11.5" in page.locator("#dive-share").get_attribute("href")
+                    page.locator("#dive-gap").press("Enter")
+                    assert page.inner_text("#dive-value") == "11 m"
+                    for key,depth in [("sandy","5 m"),("chain","11.5 m"),("mccabe","4.5 m")]:
+                        page.select_option("#dive-site",key)
+                        assert page.locator("#dive-check").get_attribute("hidden") is not None
+                        page.click("#dive-top")
+                        assert page.inner_text("#dive-value") == "0 m"
+                        page.click("#dive-gap")
+                        assert page.inner_text("#dive-value") == depth
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    page.click("#dive-share")
+                    page.wait_for_selector("#dive")
+                    assert page.locator("#dive-site").input_value() == "mccabe"
+                    assert "4.5 m" in page.inner_text("#dive-result")
+                    page.select_option("#dive-site","chocolate")
+                    page.locator("#dive-notes summary").click()
+                    assert "CHO_SD" in page.inner_text("#dive-credit")
+                    page.locator("#dive-check").click()
+                    page.wait_for_selector("#ds-selected tr")
+                    assert page.locator("#dive").is_hidden()
+                    assert page.locator("#ds-selected tr").count() == 2
+                    assert page.locator("#ds-selected").inner_text().count("Match")==2
+                    page.click("#dive-nav")
+                    page.wait_for_selector("#dive")
+                    page.click("#dive-full")
+                    page.wait_for_selector("#work")
+                    assert page.input_value("#station") == "CHO_SD"
+                    assert page.input_value("#earlier") == "2022-08-18"
+                    assert page.input_value("#later") == "2024-08-16"
+                    assert page.input_value("#depth") == "11"
+                    assert page.input_value("#metric") == "temperature"
+                    assert "12.2" in page.inner_text("#stats")
+                    assert page.locator("#rows .selected").count()==2
                 page.goto(root + "stations/cho-sd/")
                 href = page.locator('a[href*="?station="]').get_attribute("href")
                 page.goto(root + "?" + urlsplit(href).query)

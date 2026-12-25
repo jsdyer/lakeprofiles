@@ -3,9 +3,27 @@
 [Open Lake Profiles](https://coolcode.ca/lakeprofiles/). Compare real depth profiles across Halifax Regional Municipality.
 
 <!-- coolcode:guide -->
+Try Chocolate Lake on August 18, 2022 and August 16, 2024. The temperatures differed by 0.2°C at the surface and 12.2°C at 11 metres. Move the slider between the samples, try another lake or choose **Inspect both visits** to see the instruments and download the original readings.
 Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. Tap a sample on the chart or use Shallower and Deeper to move through recorded depths. The dashed line follows your selection. Open Readings and instruments to see the highlighted source rows, including repeated samples. A missing reading stays unavailable. Use Compare sources to check both visits against the DataStream edition.
 The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations.
 <!-- /coolcode:guide -->
+
+## What does the surface hide?
+
+[Start 11 metres down at Chocolate Lake](https://coolcode.ca/lakeprofiles/?dive=chocolate&metres=11#dive). Tap any row, use the depth slider or choose **Surface** and **Biggest gap**. Each bar starts at zero beside the depth label and grows outwards. The two columns use the same scale. The text above each drawing compares a reading with the surface on **that day**. The highlighted sentence compares the two dates at **the same depth**.
+
+| Halifax station | Visits | Measurement | At the surface | At the selected depth |
+| --- | --- | --- | --- | --- |
+| [Chocolate Lake](https://coolcode.ca/lakeprofiles/?dive=chocolate&metres=11#dive) (CHO_SD) | 2022-08-18 and 2024-08-16 | Temperature (°C) | 23.9 and 23.7 | 23.5 and 11.3 at 11 m |
+| [Sandy Lake, Glen Arbour](https://coolcode.ca/lakeprofiles/?dive=sandy&metres=5#dive) (SAN-GA_SD) | 2023-08-14 and 2024-08-20 | Dissolved oxygen (mg/L) | 8.07 and 8.04 | 0.22 and 6.98 at 5 m |
+| [McCabe Lake](https://coolcode.ca/lakeprofiles/?dive=mccabe&metres=4.5#dive) (MCC_SD) | 2022-08-18 and 2023-08-08 | Temperature (°C) | 22.6 and 22.6 | 22.6 and 18.6 at 4.5 m |
+| [First Chain Lake](https://coolcode.ca/lakeprofiles/?dive=chain&metres=11.5#dive) (FIRCH_SD) | 2022-08-26 and 2023-08-21 | Dissolved oxygen (mg/L) | 8.44 and 8.4 | 1.03 and 8.23 at 11.5 m |
+
+These visits were selected for similar surface readings and differences below. Only depths with a single numeric value per date in the chosen measurement enter the comparison. Each row is an observed pair, so the spacing can represent unequal steps down the profile. **Biggest gap** selects the shallowest of any tied maximum absolute differences. The station explorer retains missing values and repeats. These samples cannot establish a cause, a long-term trend or conditions across the entire lake.
+
+The data comes from Halifax Regional Municipality’s [LakeWatchers results, layer 43](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43) under the [HRM Open Data Licence](https://data-hrm.hub.arcgis.com/pages/open-data-licence). The same program’s [DataStream edition](https://doi.org/10.25976/85pw-zj92) agrees on all four Chocolate Lake temperatures above. Both publications report the same monitoring program. Open **Where do these readings come from?** to see the corresponding live rows. This external link sends only the chosen public station, visits and depths as filters to HRM’s ArcGIS service. The first pair uses municipal records 8141, 8163, 19568 and 19579 in the verified release. The link uses station, dates and depths so it can still work if IDs change.
+
+To add a comparison, edit `dives` in `web/dive-model.mjs`. Choose a unique link ID, station code, two ISO dates, metric and shared starting depth. The app calculates the rows from the bundled municipal snapshot. A missing target or unpaired surface reading removes that comparison without altering the station explorer. Review the examples and tests if the source changes. Run the checks below, including `python3 tests/browser_smoke.py` after the build with Chromium and the Playwright dependency from `tests/browser-requirements.txt`. A successful push to main publishes the static site through GitHub Pages.
 
 ## Finding a stocking record
 

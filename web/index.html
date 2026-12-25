@@ -9,23 +9,68 @@
     <link rel="icon" href="./lake.svg" />
     <meta name="theme-color" content="#062a48" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./dive.css" />
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
   <body>
     <header>
       <a href="https://coolcode.ca/">CoolCode.ca</a>
-      <nav><a href="#datastream">Compare sources</a><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
+      <nav><a id="dive-nav" href="#work">Explore all readings</a><a href="#datastream">Compare sources</a><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
     </header>
     <main>
       <div class="intro">
         <div class="identity">
           <span>Halifax Regional Municipality</span>
           <h1>Lake Profiles</h1>
-          <p>Follow oxygen and temperature below the surface. Compare two visits to the same sampling station.</p>
+          <p>How much can water temperature and oxygen change as you go deeper?</p>
         </div>
       </div>
       <noscript><p>Open a lake profile for dated measurements, or enable JavaScript to compare visits.</p></noscript>
+      <section id="dive" hidden aria-labelledby="dive-title">
+        <div class="dive-controls">
+          <div class="dive-kicker">Halifax · Two visits to one lake</div>
+          <h2 id="dive-title">What does the surface hide?</h2>
+          <label>Choose a comparison<select id="dive-site"></select></label>
+          <p id="dive-surface"></p>
+          <div class="dive-slider">
+            <label for="dive-depth">Depth below the surface</label>
+            <output id="dive-value" for="dive-depth"></output>
+            <input type="range" id="dive-depth" min="0" step="1">
+            <button type="button" id="dive-top">Surface</button>
+            <button type="button" id="dive-gap">Biggest gap</button>
+          </div>
+          <p id="dive-result" role="status" aria-atomic="true"></p>
+          <div class="dive-links">
+            <a id="dive-full">Inspect both visits ↓</a>
+            <a id="dive-share">Link to this depth</a>
+          </div>
+        </div>
+        <div class="dive-visual">
+          <div class="dive-dates"><span id="dive-first"></span><span id="dive-second"></span></div>
+          <div class="dive-numbers"><strong id="dive-a"></strong><strong id="dive-b"></strong></div>
+          <div class="dive-relative"><span id="dive-a-change"></span><span id="dive-b-change"></span></div>
+          <div class="dive-shore" aria-hidden="true"></div>
+          <div id="dive-plot" aria-hidden="true"></div>
+          <p id="dive-legend"></p>
+        </div>
+      </section>
+      <details id="dive-notes" hidden>
+        <summary>Where do these readings come from?</summary>
+        <p id="dive-credit"></p>
+        <p><a id="dive-source" referrerpolicy="no-referrer"></a>. The live table uses negative depths below the surface.
+          DO means dissolved oxygen and TEMP means temperature. The municipality may revise its data after the date shown here.</p>
+        <p>Each row pairs a depth where both visits have exactly one reading for that measurement.
+          Sampled depths are listed in order. The gaps in depth can vary. Each bar starts next to its depth label and grows outwards. The notes above the trees compare the selected depth with the surface on the same day.
+          Repeated or missing readings stay in the full profiles. The biggest gap is the largest
+          absolute difference among these pairs. It can occur at more than one depth.</p>
+        <p>Temperature is measured in degrees Celsius. Dissolved oxygen is the amount of oxygen in
+          the water, in milligrams per litre. Two visits describe conditions at that station on those days.
+          They cannot establish a cause, a long-term trend or swimming conditions.</p>
+        <p><a href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43">HRM LakeWatchers monitoring results</a>
+          · <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">HRM Open Data Licence</a></p>
+        <p><a id="dive-check">Check these readings against the DataStream edition</a></p>
+      </details>
       <section id="work" hidden>
         <p id="finding" aria-live="polite"></p>
         <div class="explorer">

@@ -175,6 +175,7 @@ function render() {
     metric: by("metric").value,
     depth: String(depth),
   }).toString();
+  if (link.hash === "#dive") link.hash = "#work";
   by("permalink").href = link.href;
   by("csv").onclick = () =>
     csv("lake-profiles-" + s.code + ".csv", [
@@ -231,6 +232,9 @@ try {
   visits();
   initial = null;
   by("work").hidden = false;
+  if (location.hash === "#work") by("work").scrollIntoView();
+  import("./dive.mjs").then(({ startDive }) => startDive(data))
+    .catch(() => { by("dive").hidden = by("dive-notes").hidden = true; });
   import("./datastream.mjs")
     .then(module => module.loadComparison(data.stations))
     .then(fn => {
