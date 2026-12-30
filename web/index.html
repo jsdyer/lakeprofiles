@@ -10,13 +10,62 @@
     <meta name="theme-color" content="#062a48" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./dive.css" />
+    <link rel="stylesheet" href="./rainbow.css" />
+    <link rel="modulepreload" href="./rainbow-model.mjs" />
+    <script type="module" src="./rainbow.mjs"></script>
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
   <body>
+    <!-- trout-data -->
+    <section id="rainbow" hidden aria-labelledby="rainbow-title">
+      <div class="trout-card">
+        <div class="trout-art" aria-hidden="true">
+          <div class="trout-scene"></div>
+          <div class="trout-key"><span>Brook trout</span><span>Rainbow trout</span></div>
+        </div>
+        <div class="trout-body">
+          <div class="trout-top"><span id="rainbow-period"></span><span id="rainbow-round"></span></div>
+          <h2 id="rainbow-title" tabindex="-1">Which trout did Ontario stock more of?</h2>
+          <p id="rainbow-scope"></p>
+          <div id="rainbow-picks" role="group" aria-labelledby="rainbow-title" aria-describedby="rainbow-scope">
+            <button type="button">Brook trout</button>
+            <button type="button">Rainbow trout</button>
+            <button type="button">Tie</button>
+          </div>
+          <div id="rainbow-answer" hidden>
+            <div role="status" aria-atomic="true">
+              <h3 id="rainbow-result" tabindex="-1"></h3>
+              <div id="rainbow-chart"></div>
+            </div>
+            <div id="rainbow-lakes" role="group" aria-label="Include lakes by region"></div>
+            <p id="rainbow-tip"></p>
+          </div>
+          <div class="trout-actions">
+            <button id="rainbow-skip" type="button">Show answer</button>
+            <a id="rainbow-again" hidden>Play again</a>
+            <a id="rainbow-next">Next lakes →</a>
+          </div>
+        </div>
+      </div>
+      <div class="trout-foot">
+        <details id="rainbow-records" hidden>
+          <summary id="rainbow-count"></summary>
+          <div id="rainbow-list"></div>
+        </details>
+        <div class="trout-actions">
+          <a id="rainbow-share" aria-live="polite">Copy round link</a>
+          <a href="./stocking/">Find a lake</a>
+          <a href="./#dive">Halifax lake profiles ↓</a>
+        </div>
+        <input id="rainbow-url" type="text" readonly hidden aria-label="Round link to copy">
+        <p>Yearlings are fish about a year old. Stocking records count releases and cannot tell us how many fish live there today.</p>
+        <p><a href="https://data.ontario.ca/dataset/fish-stocking">Ontario fish stocking</a> · <span id="rainbow-date"></span> · Open Government Licence – Ontario</p>
+      </div>
+    </section>
     <header>
       <a href="https://coolcode.ca/">CoolCode.ca</a>
-      <nav><a id="dive-nav" href="#work">Explore all readings</a><a href="#datastream">Compare sources</a><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a></nav>
+      <nav><a id="dive-nav" href="#work">Explore all readings</a><a href="#datastream">Compare sources</a><a href="./stations/">Browse lake profiles</a><a href="./stocking/">Fish stocking records</a><a id="trout-link" href="./#rainbow=ontario&amp;view=play">Brook or rainbow trout? Play →</a></nav>
     </header>
     <main>
       <div class="intro">

@@ -175,7 +175,7 @@ function render() {
     metric: by("metric").value,
     depth: String(depth),
   }).toString();
-  if (link.hash === "#dive") link.hash = "#work";
+  if (link.hash === "#dive" || link.hash.startsWith("#rainbow=")) link.hash = "#work";
   by("permalink").href = link.href;
   by("csv").onclick = () =>
     csv("lake-profiles-" + s.code + ".csv", [

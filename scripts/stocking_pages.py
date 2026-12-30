@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from rainbow import prepare
 
 BASE = 'https://coolcode.ca/lakeprofiles/'
 SOURCE = {'ON': 'https://data.ontario.ca/dataset/fish-stocking', 'MB': 'https://open.canada.ca/data/en/dataset/2fda620c-899c-f5c8-8ba2-ab56b299e38e'}
@@ -121,6 +122,8 @@ def directory_html(groups, labels, records):
 
 def build_stocking(root, stage):
     data = json.loads((Path(root) / 'web/data/stocking.json').read_text(encoding='utf-8'))
+    game = prepare(json.loads((Path(root) / 'web/rainbow.json').read_text(encoding='utf-8')), data)
+    contests = {l['slug']: item['key'] for item in game['rounds'] for l in item['lakes']}
     directory = Path(stage) / 'stocking'
     directory.mkdir()
     routes = []
@@ -131,11 +134,13 @@ def build_stocking(root, stage):
         folder = directory / slug
         folder.mkdir()
         title = titles[slug]
+        challenge = (f'<p><a href="../../#rainbow={contests[slug]}&amp;view=answer">'
+                     'Compare trout totals with lakes sharing this name →</a></p>' if slug in contests else '')
         events = ''.join(f'<tr><td>{escape(str(event["year"] or "Unknown"))}</td><td>{escape(event["species"] or "Not recorded")}</td><td>{escape(event["stage"] or "Not recorded")}</td><td>{escape(str(event["number"]) if event["number"] is not None else "Not recorded")}</td></tr>' for event in lake['events'])
         body = f'''<p>{escape(region(lake))} · Waterbody identifier {escape(lake['id'])}. Snapshot retrieved {escape(data['retrieved'])}.</p>
 <p>These are stocking events reported by the province. They do not measure the fish currently present or set fishing regulations.</p>
 <p><a href="#history">View {len(lake['events']):,} stocking {"events" if len(lake["events"]) != 1 else "event"}</a> · <a href="../#{group_key(lake)}">Browse {PROVINCES[lake["province"]]} by name</a></p>
-{related_html(lake, labels, namesakes, related)}
+{challenge}{related_html(lake, labels, namesakes, related)}
 <div id="history" class="scroll"><table><caption>Reported stocking events</caption><thead><tr><th>Year</th><th>Species</th><th>Life stage</th><th>Number stocked</th></tr></thead><tbody>{events}</tbody></table></div>
 <p><a href="{SOURCE[lake['province']]}">Original provincial dataset</a> · <a href="../">Find another waterbody</a> · <a href="https://coolcode.ca/salmonlines/">Explore Salmon Lines</a></p>'''
         url = BASE + 'stocking/' + slug + '/'
@@ -147,6 +152,7 @@ def build_stocking(root, stage):
 <div id="lake-search" hidden><div class="controls"><label for="lake-province">Province<select id="lake-province"><option value="MB">Manitoba</option><option value="ON">Ontario</option></select></label>
 <label for="lake-query">Name, region or identifier<input id="lake-query" type="search" value="Arrow Lake"></label></div>
 <p id="lake-status" role="status"></p><ul id="lake-results"></ul></div>
+<p><a href="../#rainbow=ontario&amp;view=play">Brook or rainbow trout? Try the Rainbow Lake challenge →</a></p>
 {directory_html(groups, labels, {l['slug']: l for l in lakes})}
 <p>Sources include <a href="{SOURCE['ON']}">Ontario fish stocking</a> and <a href="{SOURCE['MB']}">Manitoba waterbody stocking records</a>. Open Government Licence – Ontario and Manitoba OpenMB terms apply respectively.</p>
 <script type="module" src="../stocking.mjs"></script>'''
@@ -157,3 +163,4 @@ def build_stocking(root, stage):
     for url in [BASE + 'stocking/'] + routes:
         ET.SubElement(ET.SubElement(tree.getroot(), namespace + 'url'), namespace + 'loc').text = url
     tree.write(sitemap_path, encoding='utf-8', xml_declaration=True)
+    return game

@@ -1,0 +1,186 @@
+#trout-link {
+  background:#074b58;
+  color:#fff;
+  font-weight:700;
+  padding:.55rem .85rem;
+  border-radius:2rem;
+}
+#rainbow:not([hidden]) ~ header #trout-link { display:none }
+#rainbow-url { width:100% }
+.trout-art {
+  margin:clamp(1.2rem,2.6vw,2rem) 0 clamp(1.2rem,2.6vw,2rem) clamp(1.2rem,2.6vw,2rem);
+  border:1px solid #397384;
+  border-radius:.8rem;
+  overflow:hidden;
+}
+.trout-key {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  text-align:center;
+  background:#053e4e;
+  padding:.55rem 0;
+  font-size:.93rem;
+  font-weight:700;
+  color:var(--brook);
+}
+.trout-key span + span { color:var(--pink) }
+#rainbow [hidden], #rainbow[hidden] { display:none }
+#rainbow {
+  --deep:#063444;
+  --brook:#ffc66d;
+  --pink:#ff9ca8;
+  width:min(76rem,96%);
+  margin:clamp(.4rem,2vw,2rem) auto .75rem;
+  line-height:1.35;
+  font-variant-numeric:tabular-nums;
+}
+.trout-card {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  align-items:center;
+  background:var(--deep);
+  border-radius:1.1rem;
+  color:#fff;
+  box-shadow:0 .65rem 1.8rem #0039491c;
+  overflow:hidden;
+}
+.trout-scene {
+  background:url(./trout.svg) center / 100% auto no-repeat;
+  aspect-ratio:720/310;
+  width:100%;
+}
+.trout-body { min-width:0; padding:clamp(1.2rem,2.6vw,2rem) }
+.trout-top,.trout-actions {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:.3rem .6rem;
+}
+.trout-top {
+  text-transform:uppercase;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.09em;
+  color:#9cf6df;
+}
+#rainbow-title {
+  margin:.75rem 0;
+  font-size:clamp(2rem,3.3vw,2.8rem);
+  line-height:1.03;
+  text-wrap:balance;
+}
+#rainbow-title:focus, #rainbow-result:focus { outline:none }
+#rainbow-scope { margin:.75rem 0 1.35rem; font-size:1.09rem; color:#dcf1f3 }
+#rainbow-scope strong { color:white }
+#rainbow-picks, #rainbow-lakes { display:flex; gap:.45rem }
+#rainbow button { border-radius:.65rem; font-weight:740; line-height:1.16 }
+#rainbow button:focus-visible, #rainbow .trout-body a:focus-visible { outline-color:#fff }
+#rainbow-picks button {
+  flex:auto;
+  color:#182d32;
+  padding:.9rem .6rem;
+  border:none;
+  background:#f5f2dc;
+}
+#rainbow-picks button:first-child, #rainbow-chart i { background:var(--brook) }
+#rainbow-picks button:nth-child(2), #rainbow-chart div:nth-child(2) i { background:var(--pink) }
+#rainbow-picks button:hover { box-shadow:inset 0 0 0 3px #fff; transform:translateY(-2px) }
+.trout-body .trout-actions { margin-top:.6rem }
+.trout-card a,#rainbow-skip {
+  display:inline-flex;
+  align-items:center;
+  color:#d9f6f1;
+  font:inherit;
+  font-weight:650;
+  min-height:44px;
+  background:none;
+  padding:0;
+  border:none;
+  text-decoration:underline;
+  text-underline-offset:.22em;
+}
+#rainbow-next { color:#9cf6df }
+#rainbow .trout-body:has(#rainbow-picks[hidden]) h2 {
+  margin:.4rem 0;
+  font-size:1rem;
+  line-height:1.2;
+  letter-spacing:0;
+  color:#d3e9ed;
+}
+#rainbow-result {
+  margin:.35rem 0 .8rem;
+  font-size:clamp(1.25rem,2vw,1.6rem);
+  letter-spacing:-.025em;
+}
+#rainbow-chart > div {
+  display:grid;
+  grid-template-columns:7.55em 1fr 3.7em;
+  align-items:center;
+  margin:.48rem 0;
+}
+#rainbow-chart span + span,#rainbow-chart i { display:block; height:1rem; border-radius:0 .3rem .3rem 0 }
+#rainbow-chart span + span { background:#215365 }
+#rainbow-chart b { text-align:right }
+#rainbow-lakes { margin:1rem 0 .45rem; flex-wrap:wrap }
+#rainbow-lakes button { flex:auto; font-size:.92rem; border-color:#8cc3bd; background:transparent }
+#rainbow-lakes [aria-pressed="true"] { background:#9cf6df; color:var(--deep) }
+#rainbow-lakes [aria-pressed="true"]::before { content:"✓ " }
+#rainbow-lakes [aria-pressed="false"]::before { content:"+ " }
+#rainbow-lakes button:hover { border-color:white }
+#rainbow-lakes [aria-disabled="true"] { cursor:default }
+#rainbow-tip { margin:0; color:#d0edee; font-size:.95rem }
+.trout-foot { padding:.65rem 1rem 1rem; color:#395663; border-bottom:1px solid var(--line) }
+.trout-foot .trout-actions { justify-content:flex-start; gap:.35rem 1.2rem; font-weight:650 }
+.trout-foot a, .trout-foot summary { padding-block:.6rem; display:inline-block }
+.trout-foot summary { display:list-item; color:var(--link) }
+.trout-foot p { margin:.3rem 0 0; font-size:.88rem; max-width:none }
+.trout-foot p a { padding:0 }
+#rainbow-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap:.8rem }
+#rainbow-list > div { background:white; padding:.25rem 1rem 1rem; border-radius:.6rem }
+#rainbow-list a { font-weight:700 }
+#rainbow-list > div > div { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:.25rem 0 }
+@media (prefers-reduced-motion:no-preference) {
+  #rainbow-chart i { transition:width .35s ease-out }
+}
+@media (max-width:57rem) {
+  #rainbow { max-width:40rem }
+  .trout-card { grid-template-columns:1fr }
+  .trout-art { margin:0; border:0; border-radius:0 }
+  .trout-key { display:none }
+  .trout-body { padding:1rem 1.1rem .65rem }
+  #rainbow-title { font-size:clamp(1.65rem,7.8vw,2.3rem) }
+  #rainbow-picks button { padding:.8rem .3rem }
+}
+@media (max-width:27rem) {
+  #rainbow { font-size:.9rem }
+  .trout-body { padding:.75rem .7rem .25rem }
+  .trout-top { font-size:.72rem }
+  #rainbow-title { margin:.55rem 0 }
+  #rainbow-scope { font-size:1rem; margin:.5rem 0 .9rem }
+  #rainbow-picks,#rainbow-lakes { gap:.25rem }
+  #rainbow-picks button { font-size:.88rem; padding:.75rem .33rem }
+  #rainbow-picks button:last-child { min-width:44px }
+  #rainbow-lakes { margin-top:.65rem }
+  #rainbow-lakes button { padding:.48rem .3rem; font-size:.8rem }
+  #rainbow-result { font-size:1.14rem; margin:.4rem 0 }
+  #rainbow-tip { font-size:.85rem }
+  .trout-body .trout-actions { margin-top:.2rem }
+  .trout-foot { padding:.2rem .6rem .9rem }
+  .trout-foot .trout-actions { gap:0 .8rem }
+}
+
+/* Keep the depth comparison in reach on the regular lake home page. */
+@media(max-width:650px) {
+  header { padding:.5rem 0;gap:.3rem;font-size:.85rem }
+  header nav {display:grid;grid-template-columns:auto auto;gap:.1rem .7rem;line-height:1.28;width:100%}
+  header nav a {padding:.4rem 0}
+  header #trout-link {grid-column:1/-1;justify-self:start}
+  .intro {padding-top:.65rem}
+  .intro .identity {background-size:3.1rem;min-height:3.1rem}
+  .intro .identity h1,.intro .identity span {margin-left:3.65rem}
+  .intro .identity h1 {font-size:1.65rem}
+  .intro .identity span {letter-spacing:.04em}
+  .intro .identity p {margin:.4rem 0;line-height:1.35;font-size:.95rem}
+  main #dive {margin-top:.6rem}
+}

@@ -1,13 +1,15 @@
 {
   "id": "lakeprofiles",
   "title": "Lake Profiles",
-  "description": "Compare Halifax lake oxygen profiles and explore Ontario and Manitoba fish-stocking histories.",
+  "description": "Guess which trout Ontario stocked more of, find fish stocking records or dive into Halifax lakes.",
   "category": "places",
   "tags": [
     "halifax",
     "lakes",
     "water",
-    "environment"
+    "environment",
+    "trout",
+    "fish stocking"
   ],
   "icon": "map",
   "url": "/lakeprofiles/",

@@ -1,0 +1,14 @@
+{
+  "from": 2017,
+  "to": 2025,
+  "rounds": {
+    "ontario": "Rainbow Lake",
+    "high": "High Lake",
+    "shaw": "Shaw Lake",
+    "dixie": "Dixie Lake",
+    "walker": "Walker Lake",
+    "moose": "Moose Lake",
+    "deer": "Deer Lake",
+    "thin": "Thin Lake"
+  }
+}

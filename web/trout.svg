@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310">
+  <title>Two trout below the surface of a forest lake</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#ed8e80"/><stop offset=".58" stop-color="#ffbc78"/><stop offset="1" stop-color="#ffe1a1"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0.06" y2="1">
+      <stop stop-color="#3bbab5"/><stop offset=".52" stop-color="#0e7b87"/><stop offset="1" stop-color="#05425c"/>
+    </linearGradient>
+    <linearGradient id="brook" x2="0.08" y2="1">
+      <stop stop-color="#345947"/><stop offset=".32" stop-color="#62905e"/><stop offset=".64" stop-color="#e3b14c"/><stop offset=".87" stop-color="#f47b35"/><stop offset="1" stop-color="#ffc474"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x2="0" y2="1">
+      <stop stop-color="#437175"/><stop offset=".34" stop-color="#80b1a8"/><stop offset=".53" stop-color="#daaaa2"/><stop offset=".8" stop-color="#fce4c9"/><stop offset="1" stop-color="#ffecc7"/>
+    </linearGradient>
+    <path id="tree" d="m0 0-5 13 3-1-7 12 4-1-9 14 6-2-11 19h38L8 35l6 2-9-14 4 1-7-12 3 1Z"/>
+    <g id="grove">
+      <use href="#tree" transform="translate(12 12) scale(.81)"/><use href="#tree" x="28"/>
+      <use href="#tree" x="46" y="7"/><use href="#tree" transform="translate(60 23) scale(.66)"/>
+      <use href="#tree" transform="translate(79 4) scale(.93)"/><use href="#tree" x="93" y="14"/>
+      <use href="#tree" transform="translate(112 18) scale(.8)"/>
+    </g>
+    <g id="eye"><circle r="8" fill="#fbd46b" stroke="#103c43" stroke-width="1.5"/><circle r="5.5" fill="#082a3e"/><circle r="2.2" cx="2" cy="-1.5" fill="#fffce1"/></g>
+    <pattern id="spots" width="43" height="33" patternUnits="userSpaceOnUse">
+      <g fill="#113845"><circle cx="7" cy="4" r="2.3"/><circle cx="22" cy="10" r="2.5"/><ellipse cx="35" cy="16" rx="3.3" ry="2.4"/><circle cx="11" cy="24" r="2.5"/><circle cx="30" cy="29" r="2.2"/></g>
+    </pattern>
+    <pattern id="gold" width="40" height="26" patternUnits="userSpaceOnUse">
+      <g fill="#ffde7d"><circle cx="4" cy="9" r="3.2"/><circle cx="29" cy="6" r="3.4"/><circle cx="21" cy="17" r="2.8"/><circle cx="37" cy="22" r="2.5"/></g>
+    </pattern>
+    <g id="red"><circle r="6.3" fill="#82cbc8"/><circle r="4" fill="#ec3e24"/></g>
+    <g id="grass" fill="none" stroke-linecap="round">
+      <path d="M2 0Q3-34-12-54M5 0q-5-22 2-40t-3-32M13 0q-2-27 7-34" stroke-width="8"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v112H0z"/>
+  <circle fill="#fff2bd" cx="362" cy="72" r="52"/>
+  <path d="M113 30h178l-29 5h-93zm317 3h134l-68 6h-41zm-65 15h86l-28 4h-46z" fill="#ffe7b2"/>
+  <path d="M0 26 96 42l45-9 34 6 78 24 24-3 44 17 27 2 32 7 29 1 104-42 44 4 60-19 103 5v73H0" fill="#c87870"/>
+  <path d="M0 34 70 49l33-7 88 17 49 6 50 20 40 6 63 11 52-25 28-10 38 1 78-17 72-1 59-25v84H0" fill="#705872"/>
+  <g fill="#245367">
+    <use href="#grove" transform="translate(23 27) scale(1.35)"/><use href="#grove" transform="translate(179 50) scale(.85)"/>
+    <use href="#grove" transform="translate(451 66) scale(.58)"/><use href="#grove" transform="translate(501 43)"/>
+    <use href="#grove" transform="translate(559 27) scale(1.5)"/>
+    <path d="m0 58 110 13 120 8 112 22 42 3 62-12 119-8 155-34v58H0"/>
+  </g>
+  <g fill="#092e47">
+    <use href="#grove" transform="translate(-72 -6) scale(1.9)"/><use href="#grove" transform="translate(42 36) scale(1.16)"/>
+    <use href="#grove" transform="translate(630 -3) scale(1.9)"/><use href="#grove" transform="translate(550 44)"/>
+    <path d="M0 73l168 18 100 15H0m720-37-138 18-103 19h241"/>
+    <path d="M294 29q8-2 14 4 5-9 14-8M437 16q11-2 16 7 8-8 16-4" fill="none" stroke="#744d59" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <path d="M0 103h720v207H0Z" fill="url(#water)"/>
+  <path fill="#fff3cf" opacity=".1" d="m185 103-100 207h56l75-207zm82 0-26 207h53l-10-207zm119 0 72 207h131L433 103zm95 0 134 207h33L507 103Z"/>
+  <path stroke="#ffe5a8" stroke-width="4.5" d="M0 104h720m-500 10h120m-68 1h75m36 0h18m44 0h66m-187 7h69m-60 8h39m-3 7h25" fill="none"/>
+  <path stroke="#86e5d5" stroke-width="3" d="M20 114h112m-11 8h39m-153 5h51m500-6h72m-19-7h105m-287 16h24m-150 6h31" fill="none"/>
+  <g fill="#063e51"><path d="M0 291q30-26 74-7t132 15q112-7 149 2t119-1q175-50 246-15v25H0Z"/>
+  <use href="#grass" stroke="#074055" transform="translate(7 308) scale(1.45)"/><use href="#grass" stroke="#075362" transform="translate(55 302) scale(.82)"/>
+  <use href="#grass" stroke="#084a5c" transform="translate(654 302) scale(.88)"/><use href="#grass" stroke="#053e55" transform="translate(710 303) scale(-1.25 1.5)"/>
+  <use href="#grass" stroke="#07475b" transform="translate(335 315) scale(.55)"/></g>
+  <g stroke="#b2eee3" fill="none" stroke-width="2.5" opacity=".8">
+    <circle cx="314" cy="158" r="6"/><circle cx="299" cy="144" r="3"/>
+    <circle cx="387" cy="179" r="5"/><circle cx="402" cy="155" r="7"/><circle cx="416" cy="142" r="2.5"/>
+    <circle cx="622" cy="257" r="4"/><circle cx="631" cy="244" r="2.5"/>
+    <circle cx="64" cy="147" r="5"/><circle cx="80" cy="153" r="3"/>
+  </g>
+  <!-- Olive vermiculations, pale spots, red spots with blue haloes, white fin edges. -->
+  <g transform="translate(43 202) rotate(-5 140 0)" stroke-linejoin="round">
+    <g stroke="#184846" stroke-width="3" fill="#7b8c49">
+      <path d="m133-26-20-24q33-8 53 3l17 15zM79-12l-10-11 16 1 9 6"/>
+      <path d="M97 22 66 48q22 0 49-13l5-10M155 30l-20 29q24-4 35-22" fill="#ec6928"/>
+      <path d="M57-12 4-29l9 33-9 32 53-21"/>
+    </g>
+    <path d="m7-23 39 17M12 22l32-12M14 3h26m91-48 10 15m4-15 10 12" stroke="#3e684b" stroke-width="4" fill="none"/>
+    <path d="M7 34 45 20m25 29q13-1 34-10m32 21 25-14" stroke="#fffacb" stroke-width="5"/>
+    <path d="M39-7q28-2 64-15 87-28 146-4 26 8 40 23-6 17-29 28-24 17-99 12-49-3-82-16-14-6-40-9Z" fill="url(#brook)" stroke="#103c43" stroke-width="3"/>
+    <path d="M60-7q88-30 144-25l21 6-8 33Q125-1 84 10L59 4Z" fill="url(#gold)"/>
+    <path d="M87-14q7 8 14-3t15 2 14-8 14 2 20-6 17 3 16-7m-16 0q38-8 52 8m-25-4q9 13 15 5" fill="none" stroke="#263f38" stroke-width="4"/>
+    <use href="#red" x="102" y="7"/><use href="#red" x="125" y="-8"/><use href="#red" x="149" y="8"/><use href="#red" x="174" y="-11"/><use href="#red" x="198" y="4"/>
+    <path d="M221-17q-17 17 5 39m16-4 12-6 22 1 11-14m-34 5q7 2 20 1" stroke="#4c4d39" fill="none" stroke-width="3"/>
+    <path d="M215 20q-26 5-44 28 25 2 44-18" fill="#e86c29" stroke="#653f2d" stroke-width="3"/><path d="M172 49q14 1 29-9" fill="none" stroke="#fff7bc" stroke-width="5"/>
+    <use href="#eye" x="251" y="-9"/>
+  </g>
+  <!-- Silver sides, pink stripe, dark spotting on the back, fins and tail. -->
+  <g transform="translate(674 211) scale(-1 1) rotate(-4 143 0)" stroke-linejoin="round">
+    <g stroke="#153755" stroke-width="3" fill="#64939c">
+      <path d="m133-26-24-28q33-4 53 8l21 14zM79-12l-10-11 16 1 9 6M91 16 63 44q14 2 44-7l17-10M152 27l-17 28q23-2 36-21"/>
+      <path d="M57-12 3-34l13 35L2 39l55-26"/>
+    </g>
+    <path d="M39-8q39-4 64-15 79-31 150-2 21 7 38 23-12 23-45 33-31 9-94 5-37-3-75-16-17-6-38-11z" fill="url(#rainbow)" stroke="#143748" stroke-width="3"/>
+    <path d="M41 0Q140-8 235-9l-6 21Q132 7 41 4Z" fill="#e9697b"/>
+    <path d="M12-24 55-7q35-4 77-19l-15-24 34 4 23 11q46 0 87 14l-10 6q-35-6-49 8L191 6 81 11l-35-1L11 32 20 1Z" fill="url(#spots)"/>
+    <path d="M228-19q-8 25 6 35m7 2q14-11 34-5l14-13m-31 6 20-2" stroke="#274653" fill="none" stroke-width="3"/>
+    <path d="M217 14q-34 21-52 22 21 11 52-10" fill="#659695" stroke="#264e57" stroke-width="3"/>
+    <use href="#eye" x="255" y="-9"/>
+  </g>
+</svg>

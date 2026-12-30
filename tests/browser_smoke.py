@@ -18,6 +18,57 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_rainbow(page, root):
+    play = root + '#rainbow=ontario&view=play'
+    answer = root + '#rainbow=ontario&view=answer'
+    for width, height in [(1280, 800), (320, 568)]:
+        page.set_viewport_size({"width": width, "height": height})
+        page.goto(play)
+        picks = page.locator('#rainbow-picks button')
+        assert picks.all_text_contents() == ['Brook trout', 'Rainbow trout', 'Tie']
+        assert picks.last.bounding_box()['y'] + picks.last.bounding_box()['height'] < height
+        picks.first.press('Enter')
+        assert page.url == answer
+        assert 'Brook trout by 350' in page.inner_text('#rainbow-result')
+        assert page.locator('#rainbow-chart b').all_text_contents() == ['3,350', '3,000']
+        lakes = page.locator('#rainbow-lakes button')
+        assert lakes.last.bounding_box()['y'] + lakes.last.bounding_box()['height'] < height
+        lakes.last.click()
+        assert 'Rainbow trout by 700' in page.inner_text('#rainbow-result')
+        assert '4 stocking records' in page.inner_text('#rainbow-count')
+        assert 'lakes=' in page.url
+        page.reload()
+        assert 'Rainbow trout by 700' in page.inner_text('#rainbow-result')
+        lakes.first.click()
+        assert lakes.nth(1).get_attribute('aria-disabled') == 'true'
+        assert '1 stocking record' in page.inner_text('#rainbow-count')
+        lakes.first.click()
+        lakes.last.click()
+        assert page.url == answer
+        page.click('#rainbow-count')
+        assert page.locator('#rainbow-list > div > div').count() == 7
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#rainbow-list a').last.click()
+        assert 'Viel' in page.locator('main').inner_text()
+        page.locator('a[href*="rainbow=ontario"]').click()
+        page.wait_for_selector('#rainbow-result')
+        assert 'Brook trout by 350' in page.inner_text('#rainbow-result')
+        page.click('#rainbow-again')
+        for _ in range(8):
+            picks.last.click()
+            page.wait_for_selector('#rainbow-result')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.click('#rainbow-next')
+            picks.first.wait_for()
+        assert page.url == play
+        page.goto(root + '#dive')
+        page.wait_for_selector('#dive')
+        assert page.locator('#rainbow').is_hidden()
+        page.click('#trout-link')
+        picks.first.wait_for()
+        assert page.url == play
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -166,6 +217,7 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.locator('a[href="../#ON-H"]').click()
                 assert page.locator("#ON-H a[data-id]").count() > 0
+                check_rainbow(page, root)
                 assert not errors, errors
                 browser.close()
             print(
